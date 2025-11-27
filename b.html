@@ -1,0 +1,2255 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birhan Distance Academy - Complete Platform</title>
+    <style>
+        /* ===== BIRHAN ACADEMY - COMPLETE STYLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1D4ED8;
+            --secondary: #38BDF8;
+            --success: #22C55E;
+            --warning: #F59E0B;
+            --error: #EF4444;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #2a9132;
+            color: #7e1616;
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: none;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .nav-logo {
+            font-size: 32px;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 8px;
+        }
+
+        .nav-link {
+            padding: 8px 16px;
+            text-decoration: none;
+            color: #374151;
+            border-radius: 8px;
+            transition: all 0.3s;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .nav-link:hover {
+            background: #F3F4F6;
+        }
+
+        .nav-link.active {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+        }
+
+        .nav-user {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .user-name {
+            font-weight: 600;
+        }
+
+        .btn-logout {
+            padding: 8px 20px;
+            background: rgba(239, 68, 68, 0.1);
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--error);
+            transition: all 0.3s;
+        }
+
+        .btn-logout:hover {
+            background: var(--error);
+            color: white;
+        }
+
+        /* Views */
+        .view {
+            display: none;
+            min-height: 100vh;
+        }
+
+        .view.active {
+            display: block;
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Login */
+        .login-container {
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .login-box {
+            background: white;
+            padding: 48px;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 450px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .login-logo {
+            font-size: 64px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .login-title {
+            font-size: 32px;
+            margin: 20px 0 10px;
+        }
+
+        .login-subtitle {
+            color: #6B7280;
+            margin-bottom: 32px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #374151;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #E5E7EB;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: border 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s;
+            margin-top: 10px;
+        }
+
+        .btn-login:hover {
+            transform: translateY(-2px);
+        }
+
+        .demo-box {
+            background: linear-gradient(135deg, #FEF3C7, #FDE68A);
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 14px;
+            text-align: left;
+            margin-top: 24px;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 32px;
+        }
+
+        /* Page Header */
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 32px;
+        }
+
+        .page-title {
+            font-size: 36px;
+            font-weight: 700;
+        }
+
+        .page-subtitle {
+            color: #6B7280;
+            font-size: 16px;
+        }
+
+        /* Buttons */
+        .btn-primary {
+            padding: 12px 24px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Gradient button used for quick upload (matches provided image) */
+        .btn-gradient {
+            padding: 10px 20px;
+            background: linear-gradient(90deg,#2a7cff,#72e0ff);
+            color: white;
+            border: none;
+            border-radius: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(45,118,255,0.24);
+        }
+
+        .btn-gradient:hover{ transform: translateY(-2px); }
+
+        /* hidden quick file input */
+        #quickUploadInput{ display:none; }
+
+        .btn-secondary {
+            padding: 10px 20px;
+            background: #F3F4F6;
+            color: #374151;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 24px;
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            display: flex;
+            gap: 16px;
+            transition: transform 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .stat-icon {
+            font-size: 48px;
+        }
+
+        .stat-label {
+            color: #6B7280;
+            font-size: 14px;
+        }
+
+        .stat-value {
+            font-size: 36px;
+            font-weight: 700;
+            margin: 8px 0;
+        }
+
+        .stat-change {
+            font-size: 14px;
+            color: var(--success);
+            font-weight: 600;
+        }
+
+        /* Table */
+        .table-container {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            margin-top: 20px;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .data-table thead {
+            background: #F9FAFB;
+        }
+
+        .data-table th {
+            text-align: left;
+            padding: 16px;
+            font-weight: 600;
+            color: #374151;
+            text-transform: uppercase;
+            font-size: 12px;
+        }
+
+        .data-table td {
+            padding: 16px;
+            border-top: 1px solid #F3F4F6;
+        }
+
+        .data-table tr:hover {
+            background: #F9FAFB;
+        }
+
+        .badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .badge.success {
+            background: #D1FAE5;
+            color: #065F46;
+        }
+
+        .badge.warning {
+            background: #FEF3C7;
+            color: #92400E;
+        }
+
+        .btn-action {
+            background: transparent;
+            border: none;
+            font-size: 18px;
+            cursor: pointer;
+            padding: 8px;
+        }
+
+        /* Teacher Cards */
+        .teacher-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 24px;
+            margin-top: 20px;
+        }
+
+        .teacher-card {
+            background: white;
+            padding: 32px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .teacher-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .teacher-card h3 {
+            margin: 10px 0;
+        }
+
+        .teacher-subject {
+            color: #6B7280;
+            margin-bottom: 10px;
+        }
+
+        /* Course Cards */
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 24px;
+            margin-top: 20px;
+        }
+
+        .course-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .course-card:hover {
+            transform: translateY(-4px);
+        }
+
+        /* File grid (styled like the provided image) */
+        .file-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .file-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+            transition: transform 0.22s, box-shadow 0.22s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .file-card:hover{ transform: translateY(-6px); box-shadow: 0 14px 36px rgba(0,0,0,0.12); }
+
+        .file-header {
+            padding: 20px 22px;
+            color: white;
+            display:flex;
+            align-items:center;
+            gap:12px;
+        }
+
+        .file-header.green{ background: linear-gradient(90deg,#10B981,#34D399); }
+        .file-header.blue{ background: linear-gradient(90deg,#3B82F6,#60A5FA); }
+        .file-header.purple{ background: linear-gradient(90deg,#A855F7,#C084FC); }
+
+        .file-thumb { height:56px; width:56px; border-radius:8px; object-fit:cover; box-shadow:0 6px 18px rgba(0,0,0,0.12); }
+
+        .file-title { font-size:18px; font-weight:700; }
+
+        .file-body { padding:18px; display:flex; flex-direction:column; gap:8px; }
+
+        .file-meta { color:#6B7280; font-size:13px; }
+
+        .file-meta strong { color:#7e1616; }
+
+        .file-actions { margin-top:8px; display:flex; gap:8px; }
+
+        .file-actions .btn-primary{ padding:8px 14px; border-radius:8px; font-size:14px; }
+        .file-actions .btn-secondary{ padding:8px 12px; border-radius:8px; font-size:14px; background:#F3F4F6; color:#374151; }
+
+        .course-header {
+            padding: 32px;
+            color: white;
+            min-height: 120px;
+            display: flex;
+            align-items: flex-end;
+        }
+
+        .course-header.blue {
+            background: linear-gradient(135deg, #3B82F6, #60A5FA);
+        }
+
+        .course-header.purple {
+            background: linear-gradient(135deg, #A855F7, #C084FC);
+        }
+
+        .course-header.green {
+            background: linear-gradient(135deg, #10B981, #34D399);
+        }
+
+        .course-body {
+            padding: 24px;
+        }
+
+        .course-meta {
+            color: #6B7280;
+            margin: 10px 0;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 10000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 16px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: slideUp 0.3s;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            padding: 24px;
+            border-bottom: 1px solid #E5E7EB;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h2 {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .modal-close {
+            font-size: 32px;
+            color: #6B7280;
+            cursor: pointer;
+            line-height: 1;
+            transition: color 0.3s;
+        }
+
+        .modal-close:hover {
+            color: var(--error);
+        }
+
+        .modal-content form {
+            padding: 24px;
+        }
+
+        .modal-footer {
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+            padding-top: 24px;
+            border-top: 1px solid #E5E7EB;
+            margin-top: 24px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+
+            .stats-grid,
+            .teacher-grid,
+            .course-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <div class="nav-logo"><img id="siteLogo" src="" alt="logo" style="height:40px; width:auto; border-radius:6px; display:none; vertical-align:middle;"> <span id="siteTitle">🎓 Birhan Academy</span></div>
+            </div>
+            <div class="nav-menu">
+                <a class="nav-link active" onclick="showView('dashboard')">Dashboard</a>
+                <a class="nav-link" onclick="showView('students')">Students</a>
+                <a class="nav-link" onclick="showView('teachers')">Teachers</a>
+                <a class="nav-link" onclick="showView('courses')">Courses</a>
+                <a class="nav-link" onclick="showView('lessons')">Lessons</a>
+                <a class="nav-link" onclick="showView('quizzes')">Quizzes</a>
+                <a class="nav-link" onclick="showView('homework')">Homework</a>
+                <a class="nav-link" onclick="showView('analytics')">Analytics</a>
+            </div>
+            <div class="nav-user">
+                <span class="user-name" id="userName">Admin</span>
+                <button class="btn-logout" onclick="logout()">Logout</button>
+                <button class="btn-secondary" onclick="document.getElementById('logoInput').click()" title="Upload Logo">Upload Logo</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hidden logo input -->
+    <input type="file" id="logoInput" accept="image/*" style="display:none">
+
+    <!-- Login View -->
+    <div id="loginView" class="view active">
+        <div class="login-container">
+            <div class="login-box">
+                <div class="login-logo">🎓</div>
+                <h1 class="login-title">Birhan Distance Academy</h1>
+                <p class="login-subtitle">Complete Learning Management System</p>
+
+                <form onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <input type="text" id="username" placeholder="Username" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="password" id="password" placeholder="Password" required>
+                    </div>
+                    <button type="submit" class="btn-login">Login →</button>
+                    <div id="loginError" style="color: var(--error); margin-top:12px; display:none; font-weight:600;"></div>
+                </form>
+
+                <div class="demo-box">
+                    <p><strong>🔑 Demo Account:</strong></p>
+                    <p>Username: <strong>admin</strong></p>
+                    <p>Password: <strong>admin123</strong></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard View -->
+    <div id="dashboardView" class="view">
+        <div class="container">
+            <div class="page-header">
+                <div>
+                    <h1 class="page-title">Dashboard</h1>
+                    <p class="page-subtitle">Welcome to Birhan Distance Academy</p>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">👨‍🎓</div>
+                    <div class="stat-content">
+                        <div class="stat-label">Total Students</div>
+                        <div class="stat-value" id="studentCount">3</div>
+                        <div class="stat-change">↑ 12% this month</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">👩‍🏫</div>
+                    <div class="stat-content">
+                        <div class="stat-label">Total Teachers</div>
+                        <div class="stat-value" id="teacherCount">4</div>
+                        <div class="stat-change">↑ 4% this month</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📚</div>
+                    <div class="stat-content">
+                        <div class="stat-label">Active Courses</div>
+                        <div class="stat-value" id="courseCount">3</div>
+                        <div class="stat-change">↑ 8% this month</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Students View -->
+    <div id="studentsView" class="view">
+        <div class="container">
+            <div class="page-header">
+                <div>
+                    <h1 class="page-title">Students</h1>
+                    <p class="page-subtitle">Manage all registered students</p>
+                </div>
+                <button class="btn-primary" onclick="showModal('addStudent')">+ Add Student</button>
+            </div>
+
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Grade</th>
+                            <th>Email</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentsTable">
+                        <tr>
+                            <td><strong>Abebe Bikila</strong></td>
+                            <td>Grade 12</td>
+                            <td>abebe@birhan.com</td>
+                            <td><span class="badge success">Active</span></td>
+                            <td>
+                                <button class="btn-action" title="Edit">✏️</button>
+                                <button class="btn-action" title="Delete">🗑️</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Sara Tadesse</strong></td>
+                            <td>Grade 10</td>
+                            <td>sara@birhan.com</td>
+                            <td><span class="badge success">Active</span></td>
+                            <td>
+                                <button class="btn-action">✏️</button>
+                                <button class="btn-action">🗑️</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>Kebede Michael</strong></td>
+                            <td>Grade 11</td>
+                            <td>kebede@birhan.com</td>
+                            <td><span class="badge warning">Inactive</span></td>
+                            <td>
+                                <button class="btn-action">✏️</button>
+                                <button class="btn-action">🗑️</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Teachers View -->
+    <div id="teachersView" class="view">
+        <div class="container">
+            <div class="page-header">
+                <div>
+                    <h1 class="page-title">Teachers</h1>
+                    <p class="page-subtitle">Manage teaching staff</p>
+                </div>
+                <button class="btn-primary" onclick="showModal('addTeacher')">+ Add Teacher</button>
+            </div>
+            <div class="teacher-grid" id="teachersList">
+                <div class="teacher-card">
+                    <h3>Mr. Abebe Kassahun</h3>
+                    <p class="teacher-subject">Mathematics</p>
+                    <button class="btn-secondary">View Profile</button>
+                </div>
+                <div class="teacher-card">
+                    <h3>Ms. Sara Tadesse</h3>
+                    <p class="teacher-subject">Physics</p>
+                    <button class="btn-secondary">View Profile</button>
+                </div>
+                <div class="teacher-card">
+                    <h3>Dr. Kebede Michael</h3>
+                    <p class="teacher-subject">Chemistry</p>
+                    <button class="btn-secondary">View Profile</button>
+                </div>
+                <div class="teacher-card">
+                    <h3>Ms. Almaz Tesfaye</h3>
+                    <p class="teacher-subject">Biology</p>
+                    <button class="btn-secondary">View Profile</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Courses View -->
+    <div id="coursesView" class="view">
+        <div class="container">
+            <div class="page-header">
+                <div>
+                    <h1 class="page-title">Courses</h1>
+                    <p class="page-subtitle">All available courses</p>
+                </div>
+                <div style="display:flex; gap:8px; align-items:center;">
+                    <button class="btn-secondary" onclick="showModal('importCoursesModal')">Import Courses</button>
+                    <button class="btn-secondary" onclick="exportCoursesCSV()">Export Courses</button>
+                    <!-- Quick upload button: opens file explorer directly -->
+                    <button class="btn-gradient" onclick="document.getElementById('quickUploadInput').click()">Upload Files</button>
+                    <!-- keep modal-based upload available too -->
+                    <button class="btn-secondary" onclick="showModal('uploadFilesModal')">Upload (Advanced)</button>
+                    <button class="btn-primary" onclick="showModal('addCourse')">+ Create Course</button>
+                </div>
+            </div>
+            <div class="course-grid" id="coursesList">
+                <div class="course-card">
+                    <div class="course-header blue">
+                        <h3>Mathematics Grade 10</h3>
+                    </div>
+                    <div class="course-body">
+                        <p><strong>Teacher:</strong> Mr. Abebe Kassahun</p>
+                        <p class="course-meta">📹 42 Lessons • 👥 120 Students</p>
+                        <button class="btn-primary" style="width:100%; margin-top:10px;">View Course</button>
+                    </div>
+                </div>
+                <div class="course-card">
+                    <div class="course-header purple">
+                        <h3>Physics Grade 12</h3>
+                    </div>
+                    <div class="course-body">
+                        <p><strong>Teacher:</strong> Ms. Sara Tadesse</p>
+                        <p class="course-meta">📹 35 Lessons • 👥 85 Students</p>
+                        <button class="btn-primary" style="width:100%; margin-top:10px;">View Course</button>
+                    </div>
+                </div>
+                <div class="course-card">
+                    <div class="course-header green">
+                        <h3>Chemistry Grade 11</h3>
+                    </div>
+                    <div class="course-body">
+                        <p><strong>Teacher:</strong> Dr. Kebede Michael</p>
+                        <p class="course-meta">📹 28 Lessons • 👥 90 Students</p>
+                        <button class="btn-primary" style="width:100%; margin-top:10px;">View Course</button>
+                    </div>
+                </div>
+            </div>
+            <!-- Files manager inside Courses view -->
+            <div style="margin-top:32px;">
+                <h2 style="margin-bottom:12px;">Uploaded Files</h2>
+                <div id="filesGrid" class="file-grid"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lessons View -->
+    <div id="lessonsView" class="view">
+        <div class="container">
+            <div class="page-header">
+                <div>
+                    <h1 class="page-title">Lessons</h1>
+                    <p class="page-subtitle">Manage lessons for courses</p>
+                </div>
+                <button class="btn-primary" onclick="showModal('addLesson')">+ Add Lesson</button>
+            </div>
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Course</th>
+                            <th>Duration</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="lessonsTable"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quizzes View -->
+    <div id="quizzesView" class="view">
+        <div class="container">
+            <div class="page-header">
+                <div>
+                    <h1 class="page-title">Quizzes</h1>
+                    <p class="page-subtitle">Manage quizzes</p>
+                </div>
+                <button class="btn-primary" onclick="showModal('addQuiz')">+ Create Quiz</button>
+            </div>
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Course</th>
+                            <th>Points</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="quizzesTable"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Homework View -->
+    <div id="homeworkView" class="view">
+        <div class="container">
+            <div class="page-header">
+                <div>
+                    <h1 class="page-title">Homework</h1>
+                    <p class="page-subtitle">Manage homework assignments</p>
+                </div>
+                <button class="btn-primary" onclick="showModal('addHomework')">+ Create Homework</button>
+            </div>
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Course</th>
+                            <th>Due Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="homeworkTable"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Analytics View -->
+    <div id="analyticsView" class="view">
+        <div class="container">
+            <div class="page-header">
+                <div>
+                    <h1 class="page-title">Analytics</h1>
+                    <p class="page-subtitle">High-level metrics</p>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-content">
+                        <div class="stat-label">Total Items</div>
+                        <div class="stat-value" id="totalItems">0</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⏱️</div>
+                    <div class="stat-content">
+                        <div class="stat-label">Active Courses</div>
+                        <div class="stat-value" id="activeCourses">0</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🧾</div>
+                    <div class="stat-content">
+                        <div class="stat-label">Pending Homework</div>
+                        <div class="stat-value" id="pendingHomework">0</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Student Modal -->
+    <div id="addStudentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add New Student</h2>
+                <span class="modal-close" onclick="closeModal('addStudentModal')">&times;</span>
+            </div>
+                <form id="addStudentForm" onsubmit="saveStudent(event)">
+                    <input type="hidden" id="studentId">
+                <div class="form-group">
+                    <label>Student Name *</label>
+                    <input type="text" id="studentName" required>
+                </div>
+                <div class="form-group">
+                    <label>Grade *</label>
+                    <select id="studentGrade" required>
+                        <option value="">Select Grade</option>
+                        <option value="Grade 1">Grade 1</option>
+                        <option value="Grade 2">Grade 2</option>
+                        <option value="Grade 3">Grade 3</option>
+                        <option value="Grade 4">Grade 4</option>
+                        <option value="Grade 5">Grade 5</option>
+                        <option value="Grade 6">Grade 6</option>
+                        <option value="Grade 7">Grade 7</option>
+                        <option value="Grade 8">Grade 8</option>
+                        <option value="Grade 9">Grade 9</option>
+                        <option value="Grade 10">Grade 10</option>
+                        <option value="Grade 11">Grade 11</option>
+                        <option value="Grade 12">Grade 12</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Email *</label>
+                    <input type="email" id="studentEmail" required>
+                </div>
+                <div class="form-group">
+                    <label>Status *</label>
+                    <select id="studentStatus" required>
+                        <option value="Active">Active</option>
+                        <option value="Inactive">Inactive</option>
+                    </select>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" onclick="closeModal('addStudentModal')">Cancel</button>
+                    <button type="submit" class="btn-primary">Add Student</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Teacher Modal -->
+    <div id="addTeacherModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add New Teacher</h2>
+                <span class="modal-close" onclick="closeModal('addTeacherModal')">&times;</span>
+            </div>
+            <form id="addTeacherForm" onsubmit="saveTeacher(event)">
+                <input type="hidden" id="teacherId">
+                <div class="form-group">
+                    <label>Teacher Name *</label>
+                    <input type="text" id="teacherName" required>
+                </div>
+                <div class="form-group">
+                    <label>Subject *</label>
+                    <input type="text" id="teacherSubject" required>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" onclick="closeModal('addTeacherModal')">Cancel</button>
+                    <button type="submit" class="btn-primary">Add Teacher</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Course Modal -->
+    <div id="addCourseModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Create New Course</h2>
+                <span class="modal-close" onclick="closeModal('addCourseModal')">&times;</span>
+            </div>
+            <form id="addCourseForm" onsubmit="saveCourse(event)">
+                <input type="hidden" id="courseId">
+                <div class="form-group">
+                    <label>Course Name *</label>
+                    <input type="text" id="courseName" placeholder="e.g. Mathematics Grade 10" required>
+                </div>
+                <div class="form-group">
+                    <label>Teacher *</label>
+                    <input type="text" id="courseTeacher" placeholder="Teacher name" required>
+                </div>
+                <div class="form-group">
+                    <label>Color Theme *</label>
+                    <select id="courseColor" required>
+                        <option value="blue">Blue</option>
+                        <option value="purple">Purple</option>
+                        <option value="green">Green</option>
+                    </select>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" onclick="closeModal('addCourseModal')">Cancel</button>
+                    <button type="submit" class="btn-primary">Create Course</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Import Courses Modal -->
+    <div id="importCoursesModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Import Courses (CSV or JSON)</h2>
+                <span class="modal-close" onclick="closeModal('importCoursesModal')">&times;</span>
+            </div>
+            <form id="importCoursesForm" onsubmit="importCourses(event)">
+                <div class="form-group">
+                    <label>Select CSV or JSON file</label>
+                    <input type="file" id="importCoursesFile" accept=".csv,application/json" required>
+                    <small style="display:block; margin-top:8px; color:#6B7280;">CSV columns accepted: name, teacher, color (header row optional). JSON should be an array of objects with {name, teacher, color}.</small>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" onclick="closeModal('importCoursesModal')">Cancel</button>
+                    <button type="submit" class="btn-primary">Upload</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Upload Files Modal -->
+    <div id="uploadFilesModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Upload Files (any type)</h2>
+                <span class="modal-close" onclick="closeModal('uploadFilesModal')">&times;</span>
+            </div>
+            <form id="uploadFilesForm" onsubmit="uploadFiles(event)">
+                <div class="form-group">
+                    <label>Select files (multiple allowed)</label>
+                    <input type="file" id="uploadFilesInput" multiple accept="*/*" required>
+                </div>
+                <div class="form-group">
+                    <label>Associate with course (optional)</label>
+                    <select id="uploadFilesCourse">
+                        <option value="">-- No course --</option>
+                    </select>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" onclick="closeModal('uploadFilesModal')">Cancel</button>
+                    <button type="submit" class="btn-primary">Upload</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Hidden quick file input (triggered by header upload button) -->
+    <input type="file" id="quickUploadInput" multiple accept="*/*">
+
+    <!-- Edit File Modal -->
+    <div id="editFileModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Edit File</h2>
+                <span class="modal-close" onclick="closeModal('editFileModal')">&times;</span>
+            </div>
+            <form id="editFileForm" onsubmit="saveFileEdits(event)">
+                <input type="hidden" id="editFileId">
+                <div class="form-group">
+                    <label>Filename</label>
+                    <input type="text" id="editFileName" required>
+                </div>
+                <div class="form-group">
+                    <label>Associated Course</label>
+                    <select id="editFileCourse">
+                        <option value="">-- No course --</option>
+                    </select>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" onclick="closeModal('editFileModal')">Cancel</button>
+                    <button type="submit" class="btn-primary">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Lesson Modal -->
+    <div id="addLessonModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add New Lesson</h2>
+                <span class="modal-close" onclick="closeModal('addLessonModal')">&times;</span>
+            </div>
+            <form id="addLessonForm" onsubmit="saveLesson(event)">
+                <input type="hidden" id="lessonId">
+                <div class="form-group">
+                    <label>Lesson Title *</label>
+                    <input type="text" id="lessonTitle" required>
+                </div>
+                <div class="form-group">
+                    <label>Course *</label>
+                    <input type="text" id="lessonCourse" required>
+                </div>
+                <div class="form-group">
+                    <label>Duration (e.g. 10m)</label>
+                    <input type="text" id="lessonDuration">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" onclick="closeModal('addLessonModal')">Cancel</button>
+                    <button type="submit" class="btn-primary">Add Lesson</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Quiz Modal -->
+    <div id="addQuizModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Create Quiz</h2>
+                <span class="modal-close" onclick="closeModal('addQuizModal')">&times;</span>
+            </div>
+            <form id="addQuizForm" onsubmit="saveQuiz(event)">
+                <input type="hidden" id="quizId">
+                <div class="form-group">
+                    <label>Quiz Title *</label>
+                    <input type="text" id="quizTitle" required>
+                </div>
+                <div class="form-group">
+                    <label>Course *</label>
+                    <input type="text" id="quizCourse" required>
+                </div>
+                <div class="form-group">
+                    <label>Points</label>
+                    <input type="number" id="quizPoints" min="0" value="10">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" onclick="closeModal('addQuizModal')">Cancel</button>
+                    <button type="submit" class="btn-primary">Create Quiz</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Homework Modal -->
+    <div id="addHomeworkModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Create Homework</h2>
+                <span class="modal-close" onclick="closeModal('addHomeworkModal')">&times;</span>
+            </div>
+            <form id="addHomeworkForm" onsubmit="saveHomework(event)">
+                <input type="hidden" id="homeworkId">
+                <div class="form-group">
+                    <label>Homework Title *</label>
+                    <input type="text" id="homeworkTitle" required>
+                </div>
+                <div class="form-group">
+                    <label>Course *</label>
+                    <input type="text" id="homeworkCourse" required>
+                </div>
+                <div class="form-group">
+                    <label>Due Date</label>
+                    <input type="date" id="homeworkDue">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" onclick="closeModal('addHomeworkModal')">Cancel</button>
+                    <button type="submit" class="btn-primary">Create Homework</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+        <!-- Upload progress modal (used when syncing files to a server) -->
+        <div id="uploadProgressModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Uploading to Server</h2>
+                    <span class="modal-close" onclick="closeModal('uploadProgressModal')">&times;</span>
+                </div>
+                <div style="padding:24px;">
+                    <div style="background:#F3F4F6;border-radius:8px;height:18px;overflow:hidden;">
+                        <div id="uploadProgressBar" style="background:linear-gradient(90deg,#2a7cff,#72e0ff);height:100%;width:0%"></div>
+                    </div>
+                    <div id="uploadProgressText" style="margin-top:12px;color:#374151;font-weight:600;">Preparing...</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer style="padding:18px 0; text-align:center; color:#374151; background:#ffffff;">
+            © Andualem Genetu
+        </footer>
+
+        <script>
+        // Unified data-driven JS with CRUD and localStorage persistence
+    const SECTIONS = ['students','teachers','courses','lessons','quizzes','homework'];
+    const STORAGE_KEY = 'birhan_academy_data_v1';
+    // Optional server for sync (run the example server.js on localhost:4000)
+    const SERVER_URL = 'http://localhost:4000';
+
+        // Default sample data (used on first load)
+        const DEFAULT_DATA = {
+            students: [
+                {id: id(), name: 'Abebe Bikila', grade: 'Grade 12', email: 'abebe@birhan.com', status: 'Active'},
+                {id: id(), name: 'Sara Tadesse', grade: 'Grade 10', email: 'sara@birhan.com', status: 'Active'},
+                {id: id(), name: 'Kebede Michael', grade: 'Grade 11', email: 'kebede@birhan.com', status: 'Inactive'}
+            ],
+            teachers: [
+                {id: id(), name: 'Abebe Kassahun', subject: 'Mathematics'},
+                {id: id(), name: 'Sara Tadesse', subject: 'Physics'},
+                {id: id(), name: 'Kebede Michael', subject: 'Chemistry'},
+                {id: id(), name: 'Almaz Tesfaye', subject: 'Biology'}
+            ],
+            courses: [
+                // Primary (Grades 1-8) - common core subjects
+                // Subjects: Mathematics, English, Science, Social Studies, Amharic (national language), Physical Education, Arts, Work Education
+                
+                // Grade 1-8 repeated subjects
+                
+                // Grade 1
+                {id: id(), name: 'Mathematics Grade 1', teacher: '', color: 'blue'},
+                {id: id(), name: 'English Grade 1', teacher: '', color: 'purple'},
+                {id: id(), name: 'Science Grade 1', teacher: '', color: 'green'},
+                {id: id(), name: 'Social Studies Grade 1', teacher: '', color: 'blue'},
+                {id: id(), name: 'Amharic Grade 1', teacher: '', color: 'purple'},
+                {id: id(), name: 'Physical Education Grade 1', teacher: '', color: 'green'},
+                {id: id(), name: 'Arts Grade 1', teacher: '', color: 'blue'},
+                {id: id(), name: 'Work Education Grade 1', teacher: '', color: 'purple'},
+
+                // Grade 2
+                {id: id(), name: 'Mathematics Grade 2', teacher: '', color: 'blue'},
+                {id: id(), name: 'English Grade 2', teacher: '', color: 'purple'},
+                {id: id(), name: 'Science Grade 2', teacher: '', color: 'green'},
+                {id: id(), name: 'Social Studies Grade 2', teacher: '', color: 'blue'},
+                {id: id(), name: 'Amharic Grade 2', teacher: '', color: 'purple'},
+                {id: id(), name: 'Physical Education Grade 2', teacher: '', color: 'green'},
+                {id: id(), name: 'Arts Grade 2', teacher: '', color: 'blue'},
+                {id: id(), name: 'Work Education Grade 2', teacher: '', color: 'purple'},
+
+                // Grade 3
+                {id: id(), name: 'Mathematics Grade 3', teacher: '', color: 'blue'},
+                {id: id(), name: 'English Grade 3', teacher: '', color: 'purple'},
+                {id: id(), name: 'Science Grade 3', teacher: '', color: 'green'},
+                {id: id(), name: 'Social Studies Grade 3', teacher: '', color: 'blue'},
+                {id: id(), name: 'Amharic Grade 3', teacher: '', color: 'purple'},
+                {id: id(), name: 'Physical Education Grade 3', teacher: '', color: 'green'},
+                {id: id(), name: 'Arts Grade 3', teacher: '', color: 'blue'},
+                {id: id(), name: 'Work Education Grade 3', teacher: '', color: 'purple'},
+
+                // Grade 4
+                {id: id(), name: 'Mathematics Grade 4', teacher: '', color: 'blue'},
+                {id: id(), name: 'English Grade 4', teacher: '', color: 'purple'},
+                {id: id(), name: 'Science Grade 4', teacher: '', color: 'green'},
+                {id: id(), name: 'Social Studies Grade 4', teacher: '', color: 'blue'},
+                {id: id(), name: 'Amharic Grade 4', teacher: '', color: 'purple'},
+                {id: id(), name: 'Physical Education Grade 4', teacher: '', color: 'green'},
+                {id: id(), name: 'Arts Grade 4', teacher: '', color: 'blue'},
+                {id: id(), name: 'Work Education Grade 4', teacher: '', color: 'purple'},
+
+                // Grade 5
+                {id: id(), name: 'Mathematics Grade 5', teacher: '', color: 'blue'},
+                {id: id(), name: 'English Grade 5', teacher: '', color: 'purple'},
+                {id: id(), name: 'Science Grade 5', teacher: '', color: 'green'},
+                {id: id(), name: 'Social Studies Grade 5', teacher: '', color: 'blue'},
+                {id: id(), name: 'Amharic Grade 5', teacher: '', color: 'purple'},
+                {id: id(), name: 'Physical Education Grade 5', teacher: '', color: 'green'},
+                {id: id(), name: 'Arts Grade 5', teacher: '', color: 'blue'},
+                {id: id(), name: 'Work Education Grade 5', teacher: '', color: 'purple'},
+
+                // Grade 6
+                {id: id(), name: 'Mathematics Grade 6', teacher: '', color: 'blue'},
+                {id: id(), name: 'English Grade 6', teacher: '', color: 'purple'},
+                {id: id(), name: 'Science Grade 6', teacher: '', color: 'green'},
+                {id: id(), name: 'Social Studies Grade 6', teacher: '', color: 'blue'},
+                {id: id(), name: 'Amharic Grade 6', teacher: '', color: 'purple'},
+                {id: id(), name: 'Physical Education Grade 6', teacher: '', color: 'green'},
+                {id: id(), name: 'Arts Grade 6', teacher: '', color: 'blue'},
+                {id: id(), name: 'Work Education Grade 6', teacher: '', color: 'purple'},
+
+                // Grade 7
+                {id: id(), name: 'Mathematics Grade 7', teacher: '', color: 'blue'},
+                {id: id(), name: 'English Grade 7', teacher: '', color: 'purple'},
+                {id: id(), name: 'Science Grade 7', teacher: '', color: 'green'},
+                {id: id(), name: 'Social Studies Grade 7', teacher: '', color: 'blue'},
+                {id: id(), name: 'Amharic Grade 7', teacher: '', color: 'purple'},
+                {id: id(), name: 'Physical Education Grade 7', teacher: '', color: 'green'},
+                {id: id(), name: 'Arts Grade 7', teacher: '', color: 'blue'},
+                {id: id(), name: 'Work Education Grade 7', teacher: '', color: 'purple'},
+
+                // Grade 8
+                {id: id(), name: 'Mathematics Grade 8', teacher: '', color: 'blue'},
+                {id: id(), name: 'English Grade 8', teacher: '', color: 'purple'},
+                {id: id(), name: 'Science Grade 8', teacher: '', color: 'green'},
+                {id: id(), name: 'Social Studies Grade 8', teacher: '', color: 'blue'},
+                {id: id(), name: 'Amharic Grade 8', teacher: '', color: 'purple'},
+                {id: id(), name: 'Physical Education Grade 8', teacher: '', color: 'green'},
+                {id: id(), name: 'Arts Grade 8', teacher: '', color: 'blue'},
+                {id: id(), name: 'Work Education Grade 8', teacher: '', color: 'purple'},
+
+                // Lower Secondary / Preparatory (Grades 9-10) - more subjects introduced
+                // Common subjects: Mathematics, English, Biology, Chemistry, Physics, History, Geography, Civics, ICT, Economics
+                
+                // Grade 9
+                {id: id(), name: 'Mathematics Grade 9', teacher: '', color: 'blue'},
+                {id: id(), name: 'English Grade 9', teacher: '', color: 'purple'},
+                {id: id(), name: 'Biology Grade 9', teacher: '', color: 'green'},
+                {id: id(), name: 'Chemistry Grade 9', teacher: '', color: 'blue'},
+                {id: id(), name: 'Physics Grade 9', teacher: '', color: 'purple'},
+                {id: id(), name: 'History Grade 9', teacher: '', color: 'green'},
+                {id: id(), name: 'Geography Grade 9', teacher: '', color: 'blue'},
+                {id: id(), name: 'Civics Grade 9', teacher: '', color: 'purple'},
+                {id: id(), name: 'ICT Grade 9', teacher: '', color: 'green'},
+                {id: id(), name: 'Economics Grade 9', teacher: '', color: 'blue'},
+
+                // Grade 10
+                {id: id(), name: 'Mathematics Grade 10', teacher: '', color: 'blue'},
+                {id: id(), name: 'English Grade 10', teacher: '', color: 'purple'},
+                {id: id(), name: 'Biology Grade 10', teacher: '', color: 'green'},
+                {id: id(), name: 'Chemistry Grade 10', teacher: '', color: 'blue'},
+                {id: id(), name: 'Physics Grade 10', teacher: '', color: 'purple'},
+                {id: id(), name: 'History Grade 10', teacher: '', color: 'green'},
+                {id: id(), name: 'Geography Grade 10', teacher: '', color: 'blue'},
+                {id: id(), name: 'Civics Grade 10', teacher: '', color: 'purple'},
+                {id: id(), name: 'ICT Grade 10', teacher: '', color: 'green'},
+                {id: id(), name: 'Economics Grade 10', teacher: '', color: 'blue'},
+
+                // Upper Secondary / Preparatory (Grades 11-12) - specialization
+                // Typical subjects: Mathematics, Advanced Math, Physics, Chemistry, Biology, English, ICT, Economics, Business Studies, History, Geography
+                
+                // Grade 11
+                {id: id(), name: 'Mathematics Grade 11', teacher: '', color: 'blue'},
+                {id: id(), name: 'Advanced Mathematics Grade 11', teacher: '', color: 'purple'},
+                {id: id(), name: 'Physics Grade 11', teacher: '', color: 'green'},
+                {id: id(), name: 'Chemistry Grade 11', teacher: '', color: 'blue'},
+                {id: id(), name: 'Biology Grade 11', teacher: '', color: 'purple'},
+                {id: id(), name: 'English Grade 11', teacher: '', color: 'green'},
+                {id: id(), name: 'ICT Grade 11', teacher: '', color: 'blue'},
+                {id: id(), name: 'Economics Grade 11', teacher: '', color: 'purple'},
+                {id: id(), name: 'Business Studies Grade 11', teacher: '', color: 'green'},
+                {id: id(), name: 'History Grade 11', teacher: '', color: 'blue'},
+                {id: id(), name: 'Geography Grade 11', teacher: '', color: 'purple'},
+
+                // Grade 12
+                {id: id(), name: 'Mathematics Grade 12', teacher: '', color: 'blue'},
+                {id: id(), name: 'Advanced Mathematics Grade 12', teacher: '', color: 'purple'},
+                {id: id(), name: 'Physics Grade 12', teacher: '', color: 'green'},
+                {id: id(), name: 'Chemistry Grade 12', teacher: '', color: 'blue'},
+                {id: id(), name: 'Biology Grade 12', teacher: '', color: 'purple'},
+                {id: id(), name: 'English Grade 12', teacher: '', color: 'green'},
+                {id: id(), name: 'ICT Grade 12', teacher: '', color: 'blue'},
+                {id: id(), name: 'Economics Grade 12', teacher: '', color: 'purple'},
+                {id: id(), name: 'Business Studies Grade 12', teacher: '', color: 'green'},
+                {id: id(), name: 'History Grade 12', teacher: '', color: 'blue'},
+                {id: id(), name: 'Geography Grade 12', teacher: '', color: 'purple'}
+            ],
+            lessons: [],
+            quizzes: [],
+            homework: []
+        };
+
+        // Helper: id generator
+        function id() { return Date.now().toString(36) + Math.random().toString(36).slice(2,6); }
+
+        // Save/load
+        function saveData(data) { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); }
+        function loadData() {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (!raw) { saveData(DEFAULT_DATA); return JSON.parse(JSON.stringify(DEFAULT_DATA)); }
+            try { return JSON.parse(raw); } catch (e) { console.error(e); saveData(DEFAULT_DATA); return JSON.parse(JSON.stringify(DEFAULT_DATA)); }
+        }
+
+        let DATA = loadData();
+
+        // Auth
+        async function handleLogin(event) {
+            event.preventDefault();
+            const usernameEl = document.getElementById('username');
+            const passwordEl = document.getElementById('password');
+            const errEl = document.getElementById('loginError');
+            const username = (usernameEl.value || '').trim();
+            const password = passwordEl.value || '';
+
+            // hide previous error
+            if (errEl) { errEl.style.display = 'none'; errEl.textContent = ''; }
+
+            if (!username || !password) {
+                if (errEl) { errEl.textContent = 'Please enter username and password.'; errEl.style.display = 'block'; }
+                return;
+            }
+
+            // Try server login first (if server running)
+            try{
+                const resp = await fetch(SERVER_URL + '/login', {
+                    method: 'POST', headers: {'Content-Type':'application/json'},
+                    body: JSON.stringify({username, password})
+                });
+                if(resp.ok){
+                    const js = await resp.json();
+                    if(js && js.token){
+                        sessionStorage.setItem('birhan_jwt', js.token);
+                        if(js.user && js.user.name) document.getElementById('userName').textContent = js.user.name;
+                        document.getElementById('loginView').classList.remove('active');
+                        document.getElementById('dashboardView').classList.add('active');
+                        document.getElementById('navbar').style.display = 'block';
+                        renderAll();
+                        return;
+                    }
+                }
+            } catch(err){ /* server not available or login failed - fallback to demo */ }
+
+            // Fallback to demo username/password locally
+            if (username.toLowerCase() === 'admin' && password === 'admin123') {
+                if (errEl) { errEl.style.display = 'none'; errEl.textContent = ''; }
+                document.getElementById('loginView').classList.remove('active');
+                document.getElementById('dashboardView').classList.add('active');
+                document.getElementById('navbar').style.display = 'block';
+                document.getElementById('userName').textContent = username;
+                renderAll();
+            } else {
+                if (errEl) { errEl.textContent = 'Invalid credentials. Demo: admin / admin123'; errEl.style.display = 'block'; }
+                // clear password and focus
+                passwordEl.value = '';
+                passwordEl.focus();
+            }
+        }
+
+        function logout() {
+            if (!confirm('Are you sure you want to logout?')) return;
+            document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+            document.getElementById('loginView').classList.add('active');
+            document.getElementById('navbar').style.display = 'none';
+        }
+
+        // Navigation
+        function showView(viewName) {
+            document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+            const el = document.getElementById(viewName + 'View');
+            if (el) el.classList.add('active');
+            document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+            // mark clicked link active
+            try { event.target.classList.add('active'); } catch(e){}
+            // re-render analytics when shown
+            if (viewName === 'analytics') renderAnalytics();
+        }
+
+        // Modal helpers
+        function showModal(id) { document.getElementById(id + 'Modal').classList.add('active'); }
+        function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+        window.onclick = function (ev) { if (ev.target.classList.contains('modal')) ev.target.classList.remove('active'); }
+
+        // Generic renderers
+        function renderAll() {
+            renderStudents(); renderTeachers(); renderCourses(); renderLessons(); renderQuizzes(); renderHomework(); renderAnalytics();
+        }
+
+        // Students
+        function renderStudents() {
+            const tbody = document.getElementById('studentsTable');
+            tbody.innerHTML = '';
+            DATA.students.forEach(s => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><strong>${escapeHtml(s.name)}</strong></td>
+                    <td>${escapeHtml(s.grade || '')}</td>
+                    <td>${escapeHtml(s.email || '')}</td>
+                    <td><span class="badge ${s.status === 'Active' ? 'success' : 'warning'}">${escapeHtml(s.status)}</span></td>
+                    <td>
+                        <button class="btn-action" data-section="students" data-action="edit" data-id="${s.id}">✏️</button>
+                        <button class="btn-action" data-section="students" data-action="delete" data-id="${s.id}">🗑️</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+            document.getElementById('studentCount').textContent = DATA.students.length;
+        }
+
+        // Teachers
+        function renderTeachers() {
+            const list = document.getElementById('teachersList');
+            list.innerHTML = '';
+            DATA.teachers.forEach(t => {
+                const d = document.createElement('div'); d.className = 'teacher-card';
+                d.innerHTML = `<h3>${escapeHtml(t.name)}</h3><p class="teacher-subject">${escapeHtml(t.subject)}</p><div style="margin-top:12px;"><button class="btn-secondary" data-section="teachers" data-action="edit" data-id="${t.id}">Edit</button> <button class="btn-secondary" data-section="teachers" data-action="delete" data-id="${t.id}">Delete</button></div>`;
+                list.appendChild(d);
+            });
+            document.getElementById('teacherCount').textContent = DATA.teachers.length;
+        }
+
+        // Courses
+        // currently selected subject filter (null means show all)
+        let selectedSubject = null;
+
+        function renderSubjectSelectors(){
+            try{
+                // gather unique subjects from DATA.courses
+                const subjects = Array.from(new Set((DATA.courses||[]).map(c=>c.subject).filter(Boolean))).sort();
+                // create container if not present
+                let container = document.getElementById('subjectFilters');
+                if(!container){
+                    const list = document.getElementById('coursesList');
+                    container = document.createElement('div'); container.id = 'subjectFilters'; container.style.margin = '12px 0'; container.style.display = 'flex'; container.style.gap='8px'; container.style.flexWrap='wrap';
+                    list.parentNode.insertBefore(container, list);
+                }
+                container.innerHTML = '';
+                const allBtn = document.createElement('button'); allBtn.className='btn-secondary'; allBtn.textContent = 'All Subjects'; allBtn.onclick = ()=>{ selectedSubject=null; renderCourses(); renderSubjectSelectors(); };
+                if(!selectedSubject) allBtn.classList.add('active');
+                container.appendChild(allBtn);
+                subjects.forEach(sub => {
+                    const btn = document.createElement('button'); btn.className='btn-secondary'; btn.textContent = sub; btn.onclick = ()=>{ selectedSubject = sub; renderCourses(); renderSubjectSelectors(); };
+                    if(selectedSubject===sub) btn.classList.add('active');
+                    container.appendChild(btn);
+                });
+            }catch(err){ console.warn('renderSubjectSelectors error',err); }
+        }
+
+        // pick a color based on subject name (simple hash -> color class)
+        function guessColorForSubject(subject){
+            if(!subject) return 'blue';
+            const s = subject.toLowerCase();
+            if(/math|mathematics|maths/.test(s)) return 'blue';
+            if(/english/.test(s)) return 'purple';
+            if(/amharic|amhara/.test(s)) return 'green';
+            if(/science|biology|chemistry|physics/.test(s)) return 'red';
+            if(/history|social/.test(s)) return 'orange';
+            return 'blue';
+        }
+
+        function renderCourses() {
+            const list = document.getElementById('coursesList');
+            list.innerHTML = '';
+            const coursesToShow = (DATA.courses||[]).filter(c => !selectedSubject || c.subject === selectedSubject);
+            coursesToShow.forEach(c => {
+                const card = document.createElement('div'); card.className = 'course-card';
+                card.innerHTML = `
+                    <div class="course-header ${c.color || 'blue'}"><h3>${escapeHtml(c.name)}</h3></div>
+                    <div class="course-body"><p><strong>Teacher:</strong> ${escapeHtml(c.teacher || '')}</p><p class="course-meta">${escapeHtml(c.subject || '')} • 📹 ${c.lessonsCount || 0} Lessons • 👥 ${c.studentsCount || 0} Students</p>
+                    <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+                      <button class="btn-primary" style="min-width:88px;" data-section="courses" data-action="open" data-id="${c.id}">Open</button>
+                      <button class="btn-secondary" style="min-width:88px;" data-section="courses" data-action="download" data-id="${c.id}">Download</button>
+                      <button class="btn-secondary" style="min-width:88px;" data-section="courses" data-action="edit" data-id="${c.id}">Edit</button>
+                      <button class="btn-secondary" style="min-width:88px;" data-section="courses" data-action="delete" data-id="${c.id}">Delete</button>
+                    </div></div>
+                `;
+                list.appendChild(card);
+            });
+            document.getElementById('courseCount').textContent = DATA.courses.length;
+            // refresh subject selector active state
+            renderSubjectSelectors();
+        }
+
+        // Lessons
+        function renderLessons() {
+            const tbody = document.getElementById('lessonsTable'); tbody.innerHTML = '';
+            DATA.lessons.forEach(l => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${escapeHtml(l.title)}</td>
+                    <td>${escapeHtml(l.course)}</td>
+                    <td>${escapeHtml(l.duration || '')}</td>
+                    <td>
+                        <button class="btn-action" data-section="lessons" data-action="edit" data-id="${l.id}">✏️</button>
+                        <button class="btn-action" data-section="lessons" data-action="delete" data-id="${l.id}">🗑️</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // Quizzes
+        function renderQuizzes() {
+            const tbody = document.getElementById('quizzesTable'); tbody.innerHTML = '';
+            DATA.quizzes.forEach(q => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${escapeHtml(q.title)}</td>
+                    <td>${escapeHtml(q.course)}</td>
+                    <td>${escapeHtml(q.points != null ? q.points : '')}</td>
+                    <td>
+                        <button class="btn-action" data-section="quizzes" data-action="edit" data-id="${q.id}">✏️</button>
+                        <button class="btn-action" data-section="quizzes" data-action="delete" data-id="${q.id}">🗑️</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // Homework
+        function renderHomework() {
+            const tbody = document.getElementById('homeworkTable'); tbody.innerHTML = '';
+            DATA.homework.forEach(h => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${escapeHtml(h.title)}</td>
+                    <td>${escapeHtml(h.course)}</td>
+                    <td>${escapeHtml(h.due || '')}</td>
+                    <td>
+                        <button class="btn-action" data-section="homework" data-action="edit" data-id="${h.id}">✏️</button>
+                        <button class="btn-action" data-section="homework" data-action="delete" data-id="${h.id}">🗑️</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // Analytics
+        function renderAnalytics() {
+            const total = SECTIONS.reduce((sum, s) => sum + (DATA[s] ? DATA[s].length : 0), 0);
+            document.getElementById('totalItems').textContent = total;
+            document.getElementById('activeCourses').textContent = DATA.courses.length;
+            document.getElementById('pendingHomework').textContent = DATA.homework.length;
+        }
+
+        // Escape HTML
+        function escapeHtml(s){ return String(s||'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":"&#39;"}[c])); }
+
+        // CRUD Helpers
+    // Unified save (add or edit) functions for modal-based editing
+    function saveStudent(event){ event.preventDefault(); const idVal=document.getElementById('studentId').value; const name=document.getElementById('studentName').value; const grade=document.getElementById('studentGrade').value; const email=document.getElementById('studentEmail').value; const status=document.getElementById('studentStatus').value; if(idVal){ const it = DATA.students.find(s=>s.id===idVal); if(it){ it.name=name; it.grade=grade; it.email=email; it.status=status; } } else { DATA.students.push({id:id(),name,grade,email,status}); } saveData(DATA); renderStudents(); closeModal('addStudentModal'); document.getElementById('addStudentForm').reset(); document.getElementById('studentId').value=''; }
+
+    function saveTeacher(event){ event.preventDefault(); const idVal=document.getElementById('teacherId').value; const name=document.getElementById('teacherName').value; const subject=document.getElementById('teacherSubject').value; if(idVal){ const it = DATA.teachers.find(t=>t.id===idVal); if(it){ it.name=name; it.subject=subject; } } else { DATA.teachers.push({id:id(),name,subject}); } saveData(DATA); renderTeachers(); closeModal('addTeacherModal'); document.getElementById('addTeacherForm').reset(); document.getElementById('teacherId').value=''; }
+
+    function saveCourse(event){ event.preventDefault(); const idVal=document.getElementById('courseId').value; const name=document.getElementById('courseName').value; const teacher=document.getElementById('courseTeacher').value; const color=document.getElementById('courseColor').value; if(idVal){ const it = DATA.courses.find(c=>c.id===idVal); if(it){ it.name=name; it.teacher=teacher; it.color=color; } } else { DATA.courses.push({id:id(),name,teacher,color}); } saveData(DATA); renderCourses(); renderFiles(); closeModal('addCourseModal'); document.getElementById('addCourseForm').reset(); document.getElementById('courseId').value=''; }
+
+    function saveLesson(event){ event.preventDefault(); const idVal=document.getElementById('lessonId').value; const title=document.getElementById('lessonTitle').value; const course=document.getElementById('lessonCourse').value; const duration=document.getElementById('lessonDuration').value; if(idVal){ const it = DATA.lessons.find(l=>l.id===idVal); if(it){ it.title=title; it.course=course; it.duration=duration; } } else { DATA.lessons.push({id:id(),title,course,duration}); } saveData(DATA); renderLessons(); closeModal('addLessonModal'); document.getElementById('addLessonForm').reset(); document.getElementById('lessonId').value=''; }
+
+    function saveQuiz(event){ event.preventDefault(); const idVal=document.getElementById('quizId').value; const title=document.getElementById('quizTitle').value; const course=document.getElementById('quizCourse').value; const points=Number(document.getElementById('quizPoints').value||0); if(idVal){ const it = DATA.quizzes.find(q=>q.id===idVal); if(it){ it.title=title; it.course=course; it.points=points; } } else { DATA.quizzes.push({id:id(),title,course,points}); } saveData(DATA); renderQuizzes(); closeModal('addQuizModal'); document.getElementById('addQuizForm').reset(); document.getElementById('quizId').value=''; }
+
+    function saveHomework(event){ event.preventDefault(); const idVal=document.getElementById('homeworkId').value; const title=document.getElementById('homeworkTitle').value; const course=document.getElementById('homeworkCourse').value; const due=document.getElementById('homeworkDue').value; if(idVal){ const it = DATA.homework.find(h=>h.id===idVal); if(it){ it.title=title; it.course=course; it.due=due; } } else { DATA.homework.push({id:id(),title,course,due}); } saveData(DATA); renderHomework(); closeModal('addHomeworkModal'); document.getElementById('addHomeworkForm').reset(); document.getElementById('homeworkId').value=''; }
+
+        // Import / Export Courses
+        function parseCSV(content){
+            const lines = content.split(/\r?\n/).filter(l=>l.trim()!=='');
+            if(lines.length===0) return [];
+            // detect header
+            const first = lines[0].split(',').map(h=>h.trim().toLowerCase());
+            let hasHeader = false;
+            const headers = [];
+            if(first.includes('name') || first.includes('title') || first.includes('teacher')){
+                hasHeader = true;
+                for(const h of first) headers.push(h);
+            }
+            const rows = hasHeader ? lines.slice(1) : lines.slice(0);
+            const items = [];
+            for(const r of rows){
+                const cols = r.split(',').map(c=>c.trim());
+                if(cols.length===0) continue;
+                let obj = {name:'', teacher:'', color:'blue'};
+                if(hasHeader){
+                    for(let i=0;i<headers.length;i++){
+                        const h = headers[i]; const v = cols[i]||'';
+                        if(/name|title/.test(h)) obj.name = v;
+                        else if(/teacher/.test(h)) obj.teacher = v;
+                        else if(/color/.test(h)) obj.color = v || 'blue';
+                    }
+                } else {
+                    // guess columns: name,teacher,color
+                    obj.name = cols[0]||''; obj.teacher = cols[1]||''; obj.color = cols[2]||'blue';
+                }
+                if(obj.name) items.push(obj);
+            }
+            return items;
+        }
+
+        function importCourses(event){
+            event.preventDefault();
+            const input = document.getElementById('importCoursesFile');
+            if(!input || !input.files || input.files.length===0) return alert('Please select a file to import.');
+            const file = input.files[0];
+            const reader = new FileReader();
+            reader.onload = function(e){
+                const text = e.target.result;
+                let items = [];
+                try{
+                    if(file.type === 'application/json' || /\.json$/.test(file.name)){
+                        const parsed = JSON.parse(text);
+                        if(Array.isArray(parsed)){
+                            items = parsed.map(p=>({name:p.name||p.title||'', teacher:p.teacher||'', color:p.color||'blue'})).filter(i=>i.name);
+                        }
+                    } else {
+                        items = parseCSV(text);
+                    }
+                } catch(err){
+                    console.error(err); alert('Failed to parse file. Make sure it is valid CSV or JSON.'); return;
+                }
+                if(items.length===0){ alert('No valid course entries found in the file.'); return; }
+                for(const it of items){ DATA.courses.push({id:id(), name: it.name, teacher: it.teacher||'', color: it.color||'blue'}); }
+                saveData(DATA); renderCourses(); closeModal('importCoursesModal'); document.getElementById('importCoursesForm').reset(); alert('Imported '+items.length+' courses.');
+            };
+            reader.readAsText(file);
+        }
+
+        function exportCoursesCSV(){
+            if(!DATA.courses || DATA.courses.length===0) return alert('No courses to export.');
+            const rows = [['name','teacher','color']];
+            DATA.courses.forEach(c=> rows.push([`"${(c.name||'').replace(/"/g,'""')}"`, `"${(c.teacher||'').replace(/"/g,'""')}"`, `${c.color||''}`]));
+            const csv = rows.map(r=>r.join(',')).join('\n');
+            const blob = new Blob([csv], {type:'text/csv;charset=utf-8;'});
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a'); a.href = url; a.download = 'courses.csv'; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(url); a.remove(); },100);
+        }
+
+        // ===== IndexedDB File Storage (accept any file types) =====
+        const DB_NAME = 'birhan_files_db_v1';
+        const DB_STORE = 'files';
+        let dbPromise = null;
+
+        function openDb(){
+            if(dbPromise) return dbPromise;
+            dbPromise = new Promise((resolve,reject)=>{
+                const req = indexedDB.open(DB_NAME,1);
+                req.onupgradeneeded = function(e){
+                    const db = e.target.result;
+                    if(!db.objectStoreNames.contains(DB_STORE)){
+                        const store = db.createObjectStore(DB_STORE,{keyPath:'id'});
+                        store.createIndex('course','course', {unique:false});
+                        store.createIndex('uploadedAt','uploadedAt', {unique:false});
+                    }
+                };
+                req.onsuccess = e => resolve(e.target.result);
+                req.onerror = e => reject(e.target.error);
+            });
+            return dbPromise;
+        }
+
+        function idbAddFile(entry){
+            return openDb().then(db=>new Promise((res,rej)=>{
+                const tx = db.transaction(DB_STORE,'readwrite');
+                const store = tx.objectStore(DB_STORE);
+                const r = store.add(entry);
+                r.onsuccess = ()=>res(true);
+                r.onerror = e=>rej(e.target.error);
+            }));
+        }
+
+        function idbGetAll(){
+            return openDb().then(db=>new Promise((res,rej)=>{
+                const tx = db.transaction(DB_STORE,'readonly');
+                const store = tx.objectStore(DB_STORE);
+                const items = [];
+                store.openCursor().onsuccess = function(e){
+                    const cursor = e.target.result;
+                    if(cursor){ items.push(cursor.value); cursor.continue(); }
+                    else res(items);
+                };
+                tx.onerror = e=>rej(e.target.error);
+            }));
+        }
+
+        function idbGet(id){
+            return openDb().then(db=>new Promise((res,rej)=>{
+                const tx = db.transaction(DB_STORE,'readonly');
+                const store = tx.objectStore(DB_STORE);
+                const r = store.get(id);
+                r.onsuccess = ()=>res(r.result);
+                r.onerror = e=>rej(e.target.error);
+            }));
+        }
+
+        function idbPut(entry){
+            return openDb().then(db=>new Promise((res,rej)=>{
+                const tx = db.transaction(DB_STORE,'readwrite');
+                const store = tx.objectStore(DB_STORE);
+                const r = store.put(entry);
+                r.onsuccess = ()=>res(true);
+                r.onerror = e=>rej(e.target.error);
+            }));
+        }
+
+        // Logo handling: store 'site_logo' in the same object store
+        async function saveLogoFile(file){
+            try{
+                const blob = file.slice(0, file.size, file.type);
+                const entry = { id: 'site_logo', name: file.name, type: file.type, size: file.size, data: blob, uploadedAt: new Date().toISOString() };
+                await idbPut(entry);
+                await loadAndRenderLogo();
+                alert('Logo uploaded');
+            } catch(err){ console.error('logo save error', err); alert('Failed to save logo'); }
+        }
+
+        async function loadAndRenderLogo(){
+            try{
+                const rec = await idbGet('site_logo');
+                const img = document.getElementById('siteLogo');
+                const title = document.getElementById('siteTitle');
+                if(rec && rec.data){
+                    const url = URL.createObjectURL(rec.data);
+                    img.src = url; img.style.display = 'inline-block';
+                    // hide text title after logo
+                    title.style.display = 'none';
+                } else {
+                    img.src = ''; img.style.display = 'none'; title.style.display = 'inline';
+                }
+            } catch(e){ console.error(e); }
+        }
+
+        // Handle logo file input change
+        document.getElementById('logoInput').addEventListener('change', function(e){
+            const f = e.target.files && e.target.files[0];
+            if(!f) return; saveLogoFile(f); e.target.value = '';
+        });
+
+        // Load logo on startup
+        loadAndRenderLogo();
+
+        function idbDelete(id){
+            return openDb().then(db=>new Promise((res,rej)=>{
+                const tx = db.transaction(DB_STORE,'readwrite');
+                const store = tx.objectStore(DB_STORE);
+                const r = store.delete(id);
+                r.onsuccess = ()=>res(true);
+                r.onerror = e=>rej(e.target.error);
+            }));
+        }
+
+        // Upload handler (form-based)
+        async function uploadFiles(event){
+            event.preventDefault();
+            const input = document.getElementById('uploadFilesInput');
+            const courseSelect = document.getElementById('uploadFilesCourse');
+            const courseId = courseSelect.value || null;
+            if(!input.files || input.files.length===0) return alert('Please select files to upload.');
+            await uploadFilesFromList(Array.from(input.files), courseId);
+            closeModal('uploadFilesModal');
+            document.getElementById('uploadFilesForm').reset();
+            alert('Upload complete.');
+        }
+
+        // Upload helper usable by quick input or modal
+        async function uploadFilesFromList(files, courseId){
+            let added = 0;
+            for(const f of files){
+                try{
+                    const blob = f.slice(0, f.size, f.type);
+                    const entry = { id: id(), name: f.name, type: f.type, size: f.size, data: blob, course: courseId, uploadedAt: new Date().toISOString() };
+                    await idbAddFile(entry);
+                    added++;
+                } catch(err){ console.error('Failed to store file', f.name, err); }
+            }
+            await renderFiles();
+            return added;
+        }
+
+        // Quick upload from header file input (file explorer)
+        document.getElementById('quickUploadInput').addEventListener('change', async function(e){
+            const files = Array.from(e.target.files || []);
+            if(files.length===0) return;
+            const added = await uploadFilesFromList(files, null);
+            e.target.value = '';
+            alert('Quick upload complete. '+added+' files added. You can edit associations in the Files table.');
+        });
+
+        // Render file list
+        async function renderFiles(){
+            // populate course select in upload modal
+            const sel = document.getElementById('uploadFilesCourse');
+            sel.innerHTML = '<option value="">-- No course --</option>';
+            DATA.courses.forEach(c=> sel.insertAdjacentHTML('beforeend', `<option value="${c.id}">${escapeHtml(c.name)}</option>`));
+
+            const rows = await idbGetAll();
+            const grid = document.getElementById('filesGrid'); grid.innerHTML = '';
+            rows.sort((a,b)=> new Date(b.uploadedAt) - new Date(a.uploadedAt));
+            for(const r of rows){
+                const courseName = (r.course && (DATA.courses.find(c=>c.id===r.course)||{}).name) || '';
+                // choose header color based on associated course color or fallback
+                let headerClass = 'green';
+                try{ const course = DATA.courses.find(c=>c.id===r.course); if(course && course.color) headerClass = course.color; }catch(e){}
+                const thumbUrl = r.serverThumb || r.thumbnail || r.thumb || null;
+                const thumbHtml = thumbUrl ? `<img class="file-thumb" src="${escapeHtml(thumbUrl)}" alt="thumb">` : `<div style="height:56px;width:56px;border-radius:8px;background:rgba(255,255,255,0.12);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;">${escapeHtml((r.name||'').slice(0,1).toUpperCase())}</div>`;
+
+                const card = document.createElement('div'); card.className = 'file-card';
+                card.innerHTML = `
+                    <div class="file-header ${escapeHtml(headerClass)}">
+                        ${thumbHtml}
+                        <div style="display:flex;flex-direction:column;">
+                            <div class="file-title">${escapeHtml(r.name)}</div>
+                            <div style="font-size:13px;opacity:0.95;">${escapeHtml(r.type||'Unknown')}</div>
+                        </div>
+                    </div>
+                    <div class="file-body">
+                        <div class="file-meta"><strong>Course:</strong> ${escapeHtml(courseName || '—')}</div>
+                        <div class="file-meta"><strong>Size:</strong> ${formatBytes(r.size||0)} • <strong>Uploaded:</strong> ${escapeHtml(new Date(r.uploadedAt).toLocaleString())}</div>
+                        <div class="file-actions">
+                            <button class="btn-primary" onclick="event.stopPropagation(); openFileFromGrid('${r.id}')">Open</button>
+                            <button class="btn-primary" onclick="event.stopPropagation(); downloadFile('${r.id}')">Download</button>
+                            <button class="btn-secondary" onclick="event.stopPropagation(); editFile('${r.id}')">Edit</button>
+                            <button class="btn-secondary" onclick="event.stopPropagation(); removeFile('${r.id}')">Delete</button>
+                            <button class="btn-secondary" onclick="event.stopPropagation(); syncFileToServer('${r.id}')">Sync</button>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            }
+        }
+
+        async function downloadFile(idVal){
+            const rec = await idbGet(idVal);
+            if(!rec) return alert('File not found');
+            const url = URL.createObjectURL(rec.data);
+            const a = document.createElement('a'); a.href = url; a.download = rec.name || 'file'; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(url); a.remove(); },200);
+        }
+
+        async function removeFile(idVal){
+            if(!confirm('Delete this file?')) return;
+            await idbDelete(idVal);
+            await renderFiles();
+        }
+
+        // Open file in a new tab or window. For blobs stored in IDB create an object URL.
+        async function openFileFromGrid(idVal){
+            const rec = await idbGet(idVal);
+            if(!rec) return alert('File not found');
+            try{
+                // If server has a public URL for downloads, prefer it
+                if(rec.downloadUrl) { window.open(rec.downloadUrl, '_blank'); return; }
+
+                if(rec.data){
+                    const url = URL.createObjectURL(rec.data);
+                    // For images and pdfs open in new tab
+                    window.open(url, '_blank');
+                    // revoke after 30s to allow the new tab to load
+                    setTimeout(()=> URL.revokeObjectURL(url), 30000);
+                    return;
+                }
+
+                alert('No file data available to open.');
+            } catch(err){ console.error('open error', err); alert('Failed to open file'); }
+        }
+
+        // Edit file metadata
+        async function editFile(idVal){
+            const rec = await idbGet(idVal);
+            if(!rec) return alert('File not found');
+            document.getElementById('editFileId').value = rec.id;
+            document.getElementById('editFileName').value = rec.name || '';
+            // populate course select
+            const sel = document.getElementById('editFileCourse'); sel.innerHTML = '<option value="">-- No course --</option>';
+            DATA.courses.forEach(c=> sel.insertAdjacentHTML('beforeend', `<option value="${c.id}">${escapeHtml(c.name)}</option>`));
+            if(rec.course) sel.value = rec.course; else sel.value = '';
+            showModal('editFile');
+        }
+
+        async function saveFileEdits(event){
+            event.preventDefault();
+            const idVal = document.getElementById('editFileId').value;
+            const name = document.getElementById('editFileName').value.trim();
+            const course = document.getElementById('editFileCourse').value || null;
+            const rec = await idbGet(idVal);
+            if(!rec) return alert('File not found');
+            rec.name = name; rec.course = course; await idbPut(rec); await renderFiles(); closeModal('editFileModal');
+        }
+
+        function formatBytes(bytes,decimals=2){ if(bytes===0) return '0 B'; const k=1024; const dm = decimals<0?0:decimals; const i=Math.floor(Math.log(bytes)/Math.log(k)); return parseFloat((bytes/Math.pow(k,i)).toFixed(dm))+' '+['B','KB','MB','GB','TB'][i]; }
+
+        // Ensure files are rendered after initial load
+        renderFiles();
+
+        // Delegated click for edit/delete/open/download buttons
+        document.addEventListener('click', function(e){
+            const btn = e.target.closest('[data-action]'); if(!btn) return;
+            const action = btn.getAttribute('data-action'); const section = btn.getAttribute('data-section'); const itemId = btn.getAttribute('data-id');
+            if(action === 'delete') return doDelete(section, itemId);
+            if(action === 'edit') return doEdit(section, itemId);
+            if(action === 'open' && section === 'courses') return openCourse(itemId);
+            if(action === 'download' && section === 'courses') return downloadCourse(itemId);
+        });
+
+        function doDelete(section, idToDelete){
+            if(!confirm('Delete this item?')) return;
+            DATA[section] = DATA[section].filter(it => it.id !== idToDelete);
+            saveData(DATA); renderAll();
+        }
+
+        // Open a course: try to open the first available resource URL or original_link
+        function openCourse(courseId){
+            const course = DATA.courses.find(c=>c.id===courseId);
+            if(!course) return alert('Course not found');
+            // datasetResources may be attached when imported from curriculum dataset
+            const res = (course.datasetResources && course.datasetResources.length) ? course.datasetResources[0] : null;
+            if(res){ const target = res.url || res.original_link || res.source || null; if(target) return window.open(target, '_blank'); }
+            alert('No direct resource available for this course. You can Edit the course to attach files.');
+        }
+
+        // Download primary student PDF for a course (open link or original page)
+        function downloadCourse(courseId){
+            const course = DATA.courses.find(c=>c.id===courseId);
+            if(!course) return alert('Course not found');
+            const res = (course.datasetResources || []).find(r=>r.type==='pdf' || r.format==='pdf');
+            const target = res ? (res.url || res.original_link) : null;
+            if(target) { window.open(target, '_blank'); return; }
+            alert('No downloadable PDF found for this course.');
+        }
+
+        // Replace prompt-based editing with modal-based editing: prefill forms and show add-modal as edit
+        function doEdit(section, idToEdit){
+            const collection = DATA[section]; const item = collection.find(i=>i.id===idToEdit); if(!item) return alert('Item not found');
+            if(section === 'students'){
+                document.getElementById('studentId').value = item.id;
+                document.getElementById('studentName').value = item.name || '';
+                document.getElementById('studentGrade').value = item.grade || '';
+                document.getElementById('studentEmail').value = item.email || '';
+                document.getElementById('studentStatus').value = item.status || 'Active';
+                showModal('addStudent');
+            } else if(section === 'teachers'){
+                document.getElementById('teacherId').value = item.id;
+                document.getElementById('teacherName').value = item.name || '';
+                document.getElementById('teacherSubject').value = item.subject || '';
+                showModal('addTeacher');
+            } else if(section === 'courses'){
+                document.getElementById('courseId').value = item.id;
+                document.getElementById('courseName').value = item.name || '';
+                document.getElementById('courseTeacher').value = item.teacher || '';
+                document.getElementById('courseColor').value = item.color || 'blue';
+                showModal('addCourse');
+            } else if(section === 'lessons'){
+                document.getElementById('lessonId').value = item.id;
+                document.getElementById('lessonTitle').value = item.title || '';
+                document.getElementById('lessonCourse').value = item.course || '';
+                document.getElementById('lessonDuration').value = item.duration || '';
+                showModal('addLesson');
+            } else if(section === 'quizzes'){
+                document.getElementById('quizId').value = item.id;
+                document.getElementById('quizTitle').value = item.title || '';
+                document.getElementById('quizCourse').value = item.course || '';
+                document.getElementById('quizPoints').value = item.points || 10;
+                showModal('addQuiz');
+            } else if(section === 'homework'){
+                document.getElementById('homeworkId').value = item.id;
+                document.getElementById('homeworkTitle').value = item.title || '';
+                document.getElementById('homeworkCourse').value = item.course || '';
+                document.getElementById('homeworkDue').value = item.due || '';
+                showModal('addHomework');
+            }
+        }
+
+        // Upload progress helpers
+        function showUploadProgress(percent, text){
+            const m = document.getElementById('uploadProgressModal');
+            const bar = document.getElementById('uploadProgressBar');
+            const txt = document.getElementById('uploadProgressText');
+            if(bar) bar.style.width = (percent||0) + '%';
+            if(txt) txt.textContent = text || '';
+            if(m) m.classList.add('active');
+        }
+
+        function hideUploadProgress(){
+            const m = document.getElementById('uploadProgressModal');
+            const bar = document.getElementById('uploadProgressBar');
+            const txt = document.getElementById('uploadProgressText');
+            if(bar) bar.style.width = '0%';
+            if(txt) txt.textContent = 'Done';
+            if(m) setTimeout(()=>m.classList.remove('active'), 500);
+        }
+
+        // Sync a single file to the configured server using XHR to track progress.
+        async function syncFileToServer(fileId){
+            const rec = await idbGet(fileId);
+            if(!rec) return alert('File not found');
+            const token = sessionStorage.getItem('birhan_jwt');
+            if(!token){ return alert('No server login token found. Please login to the server to sync files.'); }
+            try{
+                // Build form data
+                const form = new FormData();
+                // rec.data should be a Blob
+                form.append('file', rec.data, rec.name || 'file');
+                form.append('name', rec.name || 'file');
+                if(rec.course) form.append('course', rec.course);
+
+                showUploadProgress(5, 'Starting upload...');
+
+                await new Promise((resolve, reject) => {
+                    const xhr = new XMLHttpRequest();
+                    xhr.open('POST', SERVER_URL + '/upload');
+                    xhr.setRequestHeader('Authorization', 'Bearer ' + token);
+                    xhr.upload.onprogress = function(e){ if(e.lengthComputable){ const p = Math.round((e.loaded / e.total) * 100); showUploadProgress(p, `Uploading... ${p}%`); } };
+                    xhr.onload = async function(){
+                        if(xhr.status >=200 && xhr.status <300){
+                            try{
+                                const res = JSON.parse(xhr.responseText || '{}');
+                                // update record with server metadata if present
+                                if(res && res.id) rec.serverId = res.id;
+                                if(res && (res.thumbnail || res.thumb || res.thumbnailPath)) rec.serverThumb = res.thumbnail || res.thumb || res.thumbnailPath;
+                                // mark synced time
+                                rec.syncedAt = new Date().toISOString();
+                                await idbPut(rec);
+                                hideUploadProgress();
+                                alert('File synced to server successfully.');
+                                await renderFiles();
+                                resolve();
+                            } catch(err){ hideUploadProgress(); reject(err); }
+                        } else { hideUploadProgress(); reject(new Error('Upload failed: '+xhr.statusText+' ('+xhr.status+')')); }
+                    };
+                    xhr.onerror = function(){ hideUploadProgress(); reject(new Error('Network error during upload')); };
+                    xhr.send(form);
+                });
+            } catch(err){ console.error('sync error', err); alert('Failed to sync file: '+ (err.message||err)); }
+        }
+
+                // Initial render for page load (dashboard hidden until login)
+                renderAll();
+
+                // Console tips
+                console.log('Login: admin / admin123');
+        </script>
+
+        <!-- Curriculum dataset quick-preview (loaded from dataset_full_new_curriculum.json) -->
+        <section id="curriculum-root" class="container" style="margin-top:30px">
+            <h2 style="margin-bottom:12px">Curriculum preview — Grades & Subjects</h2>
+            <div id="curriculum-list"></div>
+        </section>
+
+        <script>
+            // Small helper to fetch the generated dataset and render a simple interactive list.
+            // This does not replace the full LMS UI — it helps verify the courses/resources are present.
+            (async function(){
+                try{
+                    const resp = await fetch('/dataset_full_new_curriculum.json');
+                    if(!resp.ok) throw new Error('Failed to load dataset: '+resp.status);
+                    const json = await resp.json();
+                    const courses = json.courses || [];
+                    const resources = json.resources || [];
+                    const resById = Object.fromEntries(resources.map(r=>[r._id,r]));
+
+                    const list = document.getElementById('curriculum-list');
+                    if(!list) return;
+                    const frag = document.createDocumentFragment();
+
+                    // Import dataset courses into the app's DATA.courses (replace grade-based courses so dataset is canonical)
+                    try{
+                        // backup existing grade* courses
+                        const backupKey = 'courses_backup_' + new Date().toISOString();
+                        const gradeCourses = (DATA.courses||[]).filter(c=>/^grade\d+/i.test(c.id));
+                        if(gradeCourses.length>0) {
+                            const backup = { backedAt: new Date().toISOString(), items: gradeCourses };
+                            try{ localStorage.setItem(backupKey, JSON.stringify(backup)); }catch(e){}
+                        }
+
+                        // Map dataset courses -> app course format
+                        const mapped = courses.map(course=>{
+                            const datasetResources = (course.resources||[]).map(id=>resById[id]).filter(Boolean);
+                            return {
+                                id: course._id,
+                                name: course.title || (course.subject + ' Grade ' + course.grade),
+                                subject: course.subject || '',
+                                grade: course.grade || null,
+                                teacher: '',
+                                color: guessColorForSubject(course.subject||''),
+                                lessonsCount: 0,
+                                studentsCount: 0,
+                                datasetResources
+                            };
+                        });
+
+                        // Replace any existing grade* courses with mapped dataset courses
+                        const nonGrade = (DATA.courses||[]).filter(c=>!/^grade\d+/i.test(c.id));
+                        DATA.courses = nonGrade.concat(mapped);
+                        try{ saveData(DATA); }catch(e){}
+                        // render into the existing Courses view so cards show Open/Download/Edit/Delete
+                        renderCourses();
+                        const note = document.createElement('div'); note.style.marginTop='8px'; note.textContent = `Synchronized ${mapped.length} curriculum courses into Courses view.`; list.appendChild(note);
+                    }catch(err){ console.error('Import curriculum failed', err); const note = document.createElement('div'); note.style.marginTop='8px'; note.textContent = 'Failed to import curriculum: '+(err.message||err); list.appendChild(note); }
+                }catch(err){ console.warn('Curriculum preview load failed',err); const el=document.getElementById('curriculum-list'); if(el) el.textContent='Failed to load curriculum preview: '+(err.message||err); }
+            })();
+        </script>
+</body>
+
+</html>
